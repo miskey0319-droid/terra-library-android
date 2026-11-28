@@ -1,0 +1,275 @@
+
+/* ===== 泰拉文库 手机版重排 v2 (小满 & miskey0319) ===== */
+
+:root {
+  --terra-bar: var(--terra-bar-color, #ffffff);
+  --terra-line: rgba(128,128,128,.26);
+  --terra-dock-h: 64px;
+}
+
+/* ---------- 顶部 ---------- */
+.topbar {
+  min-height: 44px !important;
+  padding: 2px 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+}
+.topbar .brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  margin: 0 auto 0 0 !important;
+  order: 0;
+}
+.topbar .brand strong {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: .06em !important;
+  opacity: .6;
+  line-height: 1.1 !important;
+}
+.topbar .brand-en { display: none !important; }
+.topbar .brand-mark { width: 15px !important; height: 15px !important; opacity: .6; }
+
+/* ---------- 章节主标题 ---------- */
+.chapterbar { padding: 4px 14px 0 !important; }
+.chapter-info { align-items: flex-start !important; gap: 7px !important; }
+.chapter-index { font-size: 10px !important; opacity: .5; margin-top: 5px; letter-spacing: .06em; }
+.chapter-info .breadcrumb { font-size: 11px !important; opacity: .55; margin-bottom: 1px; }
+.chapter-info h1 {
+  font-size: 24px !important;
+  line-height: 1.22 !important;
+  font-weight: 700 !important;
+  margin: 1px 0 0 !important;
+  letter-spacing: -.01em;
+}
+
+/* ---------- 左侧竖栏 → 抽屉 ---------- */
+.rail {
+  position: fixed !important;
+  left: 0; top: 0; bottom: 0;
+  width: 206px !important;
+  max-width: 78vw;
+  z-index: 900;
+  transform: translateX(-106%);
+  transition: transform .22s cubic-bezier(.3,.8,.3,1);
+  background: var(--terra-bar) !important;
+  border-right: 1px solid var(--terra-line);
+  box-shadow: 3px 0 22px rgba(0,0,0,.35);
+  padding: 52px 0 16px !important;
+  overflow-y: auto;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 1px !important;
+}
+body.terra-drawer-open .rail { transform: translateX(0); }
+.rail button {
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 13px !important;
+  padding: 12px 17px !important;
+  border-radius: 0 !important;
+  width: 100%;
+  min-height: 46px;
+}
+.rail button svg { flex: 0 0 auto; }
+.rail button span { font-size: 14.5px !important; }
+.rail-divider { margin: 5px 14px !important; opacity: .45; }
+.rail-edition { padding: 14px 17px 0 !important; font-size: 10px !important; opacity: .35; letter-spacing: .12em; }
+.terra-scrim {
+  position: fixed; inset: 0; z-index: 880;
+  background: rgba(0,0,0,.5);
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s;
+}
+body.terra-drawer-open .terra-scrim { opacity: 1; pointer-events: auto; }
+
+.terra-burger {
+  flex: 0 0 auto;
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; background: none; padding: 0;
+  color: inherit; opacity: .85;
+}
+.terra-burger:active { opacity: .45; }
+
+/* ---------- 工具栏 → 底部一行 ---------- */
+.reading-controls {
+  position: fixed !important;
+  left: 0; right: 0; bottom: 0;
+  z-index: 800;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: calc(var(--terra-dock-h) + env(safe-area-inset-bottom, 0px));
+  padding: 0 8px env(safe-area-inset-bottom, 0px) !important;
+  margin: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  background: var(--terra-bar) !important;
+  border-top: 1px solid var(--terra-line);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.reading-controls::-webkit-scrollbar { display: none; }
+.reading-controls > * { flex: 0 0 auto !important; }
+.reading-controls button,
+.reading-controls .mode-toggle,
+.reading-controls select {
+  min-height: 34px !important;
+  height: 34px !important;
+  padding: 0 9px !important;
+  font-size: 12.5px !important;
+  border-radius: 9px !important;
+  line-height: 1 !important;
+}
+.reading-controls select,
+.reading-controls .language-select { max-width: 104px; }
+/* 离线版不需要「预加载」 */
+.story-preload { display: none !important; }
+
+/* ---------- 底部让位 ---------- */
+.reader-shell { padding-bottom: calc(var(--terra-dock-h) + env(safe-area-inset-bottom, 0px)) !important; }
+.reader-footer { margin-bottom: 0 !important; padding-bottom: 2px !important; }
+.reading-body, .reading-scroll { padding-bottom: 0 !important; }
+
+/* ---------- 纯文本模式 ---------- */
+body.terra-text .story-media-stage,
+body.terra-text .story-media-toolbar,
+body.terra-text .scene-audio-hint { display: none !important; }
+
+/* ---------- 抽屉头部 ---------- */
+.rail { padding-top: 0 !important; }
+.terra-drawer-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px 10px; border-bottom: 1px solid var(--terra-line);
+  margin-bottom: 3px; flex: 0 0 auto;
+}
+.terra-drawer-head span { font-size: 12px; letter-spacing: .1em; opacity: .5; }
+.rail .terra-drawer-close {
+  width: 32px !important; height: 32px !important; min-height: 32px !important;
+  padding: 0 !important; border: 0 !important; background: none !important;
+  color: inherit; opacity: .55; font-size: 15px; line-height: 1;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+}
+
+.terra-mode-btn {
+  display: flex; align-items: center; gap: 5px;
+  padding: 0 10px !important; height: 34px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--terra-line) !important;
+  background: none; color: inherit;
+  font-size: 12.5px; white-space: nowrap;
+  flex-wrap: nowrap !important;
+  min-width: max-content !important;
+}
+.terra-mode-btn span { white-space: nowrap; display: inline-block; }
+.terra-mode-btn.on { background: rgba(120,180,255,.15) !important; border-color: rgba(120,180,255,.45) !important; }
+
+
+/* ---------- 全局：超大号「泰拉文库」一律压小 ---------- */
+.terra-brand-small, .terra-brand-small * {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  letter-spacing: .04em !important;
+  opacity: .65 !important;
+  line-height: 1.25 !important;
+}
+
+/* 面板头部（目录/搜索/收藏等） */
+.panel-header, .browse-panel-header { padding: 8px 12px !important; }
+.panel-header h1, .panel-header h2, .browse-panel-header h1, .browse-panel-header h2 {
+  font-size: 15px !important; font-weight: 600 !important; letter-spacing: .05em; opacity: .7;
+}
+.browse-panel-actions button, .panel-header button {
+  font-size: 12px !important; padding: 5px 9px !important; min-height: 30px !important;
+}
+
+
+/* ---------- 关于 ---------- */
+.terra-about-mask {
+  position: fixed; inset: 0; z-index: 950;
+  background: rgba(0,0,0,.55);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  opacity: 0; pointer-events: none; transition: opacity .18s;
+}
+.terra-about-mask.on { opacity: 1; pointer-events: auto; }
+.terra-about-card {
+  width: 100%; max-width: 360px;
+  background: var(--terra-bar);
+  border: 1px solid var(--terra-line);
+  border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.5);
+  overflow: hidden;
+  transform: translateY(8px) scale(.98);
+  transition: transform .18s;
+}
+.terra-about-mask.on .terra-about-card { transform: none; }
+.terra-about-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--terra-line);
+}
+.terra-about-head h3 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .06em; }
+.terra-about-close {
+  width: 30px; height: 30px; border: 0; background: none; color: inherit;
+  opacity: .55; font-size: 14px; display: flex; align-items: center; justify-content: center;
+}
+.terra-about-body { padding: 12px 16px 16px; }
+.terra-about-row { padding: 7px 0; font-size: 12.5px; line-height: 1.55; opacity: .82; }
+.terra-about-row b { opacity: 1; font-weight: 600; }
+.terra-about-row a { color: #6aa9ff; text-decoration: none; }
+.terra-about-sep { height: 1px; background: var(--terra-line); margin: 8px 0; opacity: .7; }
+.terra-about-note { font-size: 11.5px; line-height: 1.6; opacity: .5; padding-top: 4px; }
+.terra-about-tag {
+  display: inline-block; margin-top: 2px; padding: 2px 8px; border-radius: 99px;
+  border: 1px solid var(--terra-line); font-size: 11px; opacity: .7;
+}
+
+/* ---------- Telegram 署名行 ---------- */
+.terra-tg {
+  display: flex; align-items: center; gap: 8px;
+  padding: 5px 0; font-size: 12.5px; line-height: 1.4;
+}
+.terra-tg svg { flex: 0 0 auto; width: 16px; height: 16px; color: #229ED9; }
+.terra-tg a {
+  color: #6aa9ff; text-decoration: none;
+  border-bottom: 1px solid rgba(106,169,255,.35);
+}
+.terra-tg .terra-tg-label { opacity: .55; font-size: 11.5px; }
+
+
+/* ---------- 章节末尾三段（本节完 / 自动跳转 / 上下节）----------- */
+.scene-end {
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  padding: 16px 0 8px !important;
+  margin-top: 20px !important;
+}
+.scene-end > span { flex: 0 0 auto !important; order: 1; }
+.scene-end > .auto-next {
+  order: 2;
+  flex: 1 1 200px !important;
+  max-width: none !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 8px 12px 10px !important;
+}
+.scene-end > .auto-next > span { white-space: nowrap; font-size: 12.5px; }
+.scene-end > .auto-next > button { flex: 0 0 auto; padding: 4px 12px !important; }
+.scene-end > .scene-end-navigation {
+  order: 3;
+  flex: 1 1 100% !important;
+  justify-content: flex-end !important;
+  gap: 8px 10px !important;
+}
+.scene-end > .scene-end-navigation button { font-size: 12.5px !important; }
