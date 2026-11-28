@@ -3,7 +3,10 @@
 把 [terra-library.pages.dev](https://terra-library.pages.dev)（明日方舟五语剧情阅读器）
 封装成独立 Android 应用：WebView 壳 + 全部剧情文本离线包。
 
-**APK 在 [Releases](../../releases/latest) 下载，约 338 MB。**
+**下载：[terra-library-v1.2.4-offline.apk](https://github.com/miskey0319-droid/terra-library-android/releases/download/v1.2.4/terra-library-v1.2.4-offline.apk)**（约 338 MB）
+
+> 附件实际叫 `terra-library-v1.2.4-offline.apk`——GitHub 会剥掉文件名里的中文，
+> 内容和本地那份「泰拉文库-v1.2.4-离线版.apk」完全一样。
 
 ---
 
@@ -24,7 +27,7 @@
 
 ## 安装
 
-1. 从 [Releases](../../releases/latest) 下载 `泰拉文库-v1.2.4-离线版.apk`
+1. 从 [Releases](../../releases/latest) 下载 `terra-library-v1.2.4-offline.apk`
 2. 允许「安装未知来源应用」
 3. 打开即用，首屏是书架
 
